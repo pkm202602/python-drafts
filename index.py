@@ -1,17 +1,16 @@
-# this is code file to check readme.md files initially , it will be name index.py later
+# this was code file named update_docs.py to check readme.md files initially , it is named index.py later
 import os
 import re
 import subprocess
+import sys
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 README_PATH = os.path.join(ROOT_DIR, "README.md")
-
-# Files/folders to hide from the ASCII tree
 IGNORE_ITEMS = {".git", ".gitignore", "__pycache__", ".vscode", ".DS_Store"}
 
 
 def get_branch_paths(branch_name):
-    """Reads all tracked file paths from a local Git branch."""
+    """Reads tracked file paths from a Git branch."""
     try:
         result = subprocess.run(
             ["git", "ls-tree", "-r", "--name-only", branch_name],
@@ -30,21 +29,19 @@ def get_branch_paths(branch_name):
 
 
 def build_ascii_tree(paths, branch_label):
-    """Converts a list of file paths into a clean ASCII directory tree."""
+    """Builds an ASCII directory tree from file paths."""
     if paths is None:
         return f"python-drafts/ (branch: {branch_label})\n└── [Branch '{branch_label}' not found locally]"
 
     tree = {}
     for path in paths:
-        parts = path.split("/")
         current = tree
-        for part in parts:
+        for part in path.split("/"):
             current = current.setdefault(part, {})
 
     lines = [f"python-drafts/ (branch: {branch_label})"]
 
     def render(node, prefix=""):
-        # Sort folders first, then files alphabetically
         items = sorted(node.keys(), key=lambda k: (len(node[k]) == 0, k.lower()))
         for idx, name in enumerate(items):
             is_last = idx == len(items) - 1
@@ -60,48 +57,77 @@ def build_ascii_tree(paths, branch_label):
     return "\n".join(lines)
 
 
-def update_readme():
+def sync_readme_trees():
+    """Updates README.md trees for GitHub."""
     if not os.path.exists(README_PATH):
-        print("❌ README.md not found in the root folder.")
-        return
+        return False
 
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Fetch latest remote branch info if available (fails silently if offline)
-    subprocess.run(["git", "fetch", "--all", "--quiet"], cwd=ROOT_DIR)
-
-    # Try local branch first, fallback to origin/branch
     draft_paths = get_branch_paths("draft") or get_branch_paths("origin/draft")
     main_paths = get_branch_paths("main") or get_branch_paths("origin/main")
 
     draft_tree = build_ascii_tree(draft_paths, "draft")
     main_tree = build_ascii_tree(main_paths, "main")
 
-    # Replace content between marker tags
-    content, draft_count = re.subn(
+    content, d_count = re.subn(
         r"<!-- DRAFT_TREE_START -->.*?<!-- DRAFT_TREE_END -->",
         f"<!-- DRAFT_TREE_START -->\n```text\n{draft_tree}\n```\n<!-- DRAFT_TREE_END -->",
         content,
         flags=re.DOTALL,
     )
-
-    content, main_count = re.subn(
+    content, m_count = re.subn(
         r"<!-- MAIN_TREE_START -->.*?<!-- MAIN_TREE_END -->",
         f"<!-- MAIN_TREE_START -->\n```text\n{main_tree}\n```\n<!-- MAIN_TREE_END -->",
         content,
         flags=re.DOTALL,
     )
 
-    if draft_count == 0 or main_count == 0:
-        print("⚠️ Marker tags missing in README.md! Add the START/END comment markers first.")
-        return
+    if d_count > 0 and m_count > 0:
+        with open(README_PATH, "w", encoding="utf-8") as f:
+            f.write(content)
+        return True
+    return False
 
-    with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(content)
 
-    print("✅ README.md successfully updated with the latest 'draft' and 'main' trees!")
+def main():
+    # 1. Silently keep README.md trees synced for GitHub
+    updated = sync_readme_trees()
+
+    # 2. Show full repository overview in terminal
+    draft_paths = get_branch_paths("draft") or get_branch_paths("origin/draft")
+    main_paths = get_branch_paths("main") or get_branch_paths("origin/main")
+
+    print("\n" + "=" * 50)
+    print("🐍 PYTHON-DRAFTS REPOSITORY OVERVIEW")
+    print("=" * 50)
+    print(build_ascii_tree(draft_paths, "draft"))
+    print("-" * 50)
+    print(build_ascii_tree(main_paths, "main"))
+    print("=" * 50)
+    if updated:
+        print("🔄 README.md trees synced automatically for GitHub!")
+
+    # 3. Interactive folder launcher
+    folders = sorted([
+        f for f in os.listdir(ROOT_DIR)
+        if os.path.isdir(os.path.join(ROOT_DIR, f)) and f not in IGNORE_ITEMS
+    ])
+
+    print("\n📂 Available Folders:")
+    for idx, folder in enumerate(folders, 1):
+        print(f"  [{idx}] Open {folder}/")
+
+    choice = input("\nSelect a folder number to launch its index.py (or Enter to exit): ").strip()
+    if choice.isdigit() and 1 <= int(choice) <= len(folders):
+        selected = folders[int(choice) - 1]
+        sub_index = os.path.join(ROOT_DIR, selected, "index.py")
+        if os.path.exists(sub_index):
+            subprocess.run([sys.executable, sub_index])
+        else:
+            print(f"⚠️ No index.py found inside {selected}/ yet.")
 
 
 if __name__ == "__main__":
-    update_readme()
+    main()
