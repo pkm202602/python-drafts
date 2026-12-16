@@ -1,3 +1,4 @@
+
 # 🐍 python-drafts
 
 Welcome to my personal Python learning repository! This space contains my step-by-step practice scripts, math lecture rule implementations, and everyday tracking tools as I build my programming skills.
@@ -7,8 +8,8 @@ Welcome to my personal Python learning repository! This space contains my step-b
 ## 🌳 Branch Overview & Folder Trees
 
 This repository uses two main branches so I can experiment freely without breaking finished work:
-* **[`draft` branch](https://github.com)** – Active workspace for writing new scripts, testing math rules, and organizing upcoming folders.
-* **[`main` branch](https://github.com)** – Stable branch containing completed, verified, and documented folders merged from `draft`.
+* **[`draft` branch](https://github.com/pkm202602/python-drafts/tree/draft)** – Active workspace for writing new scripts, testing math rules, and organizing upcoming folders.
+* **[`main` branch](https://github.com/pkm202602/python-drafts/tree/main/)** – Stable branch containing completed, verified, and documented folders merged from `draft`.
 
 ### 🚧 `draft` Branch Structure (Active Workspace)
 <!-- DRAFT_TREE_START -->
@@ -53,11 +54,8 @@ python-drafts/ (branch: draft)
 │   └── .gitkeep
 ├── ct/                             # [Full Name : Class Test] (Upcoming)
 │   └── .gitkeep
-├── w/                              # [Full Name : Written (final-200/100 each)] (Upcoming)
-│   └── .gitkeep
-└── finance/ 
+└── w/                              # [Full Name : Written (final-200/100 each)] (Upcoming)
     └── .gitkeep
-
 ```
 <!-- DRAFT_TREE_END -->
 
@@ -89,8 +87,8 @@ Here is a quick guide to the folders in this repository:
 * **`at/`** – *(Upcoming)* **[Full Name : Assignment Test]**
 * **`ct/`** – *(Upcoming)* **[Full Name : Class Test]**
 * **`w/`** – *(Upcoming)* **[Full Name : Written (final-200/100 each)]**
-* **`finance/`** *(Name TBD)* – *(Upcoming)* Everyday scripts for `monthly_cost.py`, `debit_credit.py`, and `monthly_saving.py`.
-
+* **`finance/`** *(Name TBD)* –  *(Upcoming)*  [**daily calculations**] ,Everyday scripts for `monthly_cost.py`, `debit_credit.py`, and `monthly_saving.py`.
+*
 ---
 
 ## 📐 Math Lectures Progress (`math_01_to_22/`)
@@ -123,5 +121,4 @@ python index.py
 * **Naming Convention:** All folders and Python files use lowercase `snake_case` (e.g., `lecture_01_exponents/rule_01.py`) for cross-platform compatibility and clean Python imports.
 * **Version History:** Instead of creating duplicate files like `_v2.py` or `_v3.py`, each script is updated in place and tracked via Git commit history on the `draft` branch.
 * **Publishing:** Once a lecture or folder is complete and tested on `draft`, it is merged into `main` via a Pull Request.
-
-
+* In this context, TBD stands for "To Be Determined." means not finalized name and being used as a temporary placeholder while the project is still upcoming. 
