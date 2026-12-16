@@ -122,3 +122,11 @@ python index.py
 * **Version History:** Instead of creating duplicate files like `_v2.py` or `_v3.py`, each script is updated in place and tracked via Git commit history on the `draft` branch.
 * **Publishing:** Once a lecture or folder is complete and tested on `draft`, it is merged into `main` via a Pull Request.
 * In this context, TBD stands for "To Be Determined." means not finalized name and being used as a temporary placeholder while the project is still upcoming. 
+
+## 🏷️ Version History & Changelog
+
+| Version | Date | Branch | Summary of Changes |
+| :---    | :---  | :---  | :---    |
+| **v0.3** | 2026-12-16 | `draft` | Added `math_01_to_22` structure and auto-syncing `index.py`. |
+| **v0.2** | 2026-12-15 | `draft` | Added dual-branch ASCII trees and folder directory to `README.md`. |
+| **v0.1** | 2026-12-10 | `main` | Initial setup with `st/` tracking scripts and `index.py` launcher. |
