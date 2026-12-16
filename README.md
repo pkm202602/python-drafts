@@ -1,4 +1,3 @@
-# python-drafts
 # 🐍 python-drafts
 
 Welcome to my personal Python learning repository! This space contains my step-by-step practice scripts, math lecture rule implementations, and everyday tracking tools as I build my programming skills.
@@ -12,16 +11,18 @@ This repository uses two main branches so I can experiment freely without breaki
 * **[`main` branch](https://github.com)** – Stable branch containing completed, verified, and documented folders merged from `draft`.
 
 ### 🚧 `draft` Branch Structure (Active Workspace)
+<!-- DRAFT_TREE_START -->
 ```text
 python-drafts/ (branch: draft)
 ├── README.md
 ├── index.py
-├── st/                             # [Full Name of ST] (Active)
+├── update_docs.py
+├── st/                             # [Full Name : Subject Test] (Active)
 │   ├── README.md
 │   ├── index.py
 │   ├── st_16.py
 │   └── st_16_tracking.py
-├── math_01_to_22/                  # Math Lectures 01–22 (In Progress)
+├── math_01_to_22/                  # Mathematics Lectures 01–22 (In Progress)
 │   ├── README.md
 │   ├── index.py
 │   ├── lecture_01_exponents/
@@ -40,32 +41,38 @@ python-drafts/ (branch: draft)
 │       ├── README.md
 │       ├── arithmetic_series/
 │       └── geometric_series/
-├── sft/                            # [Full Name of SFT] (Upcoming)
+├── sft/                            # [Full Name : Subject Final Test] (Upcoming)
 │   └── .gitkeep
-├── mt/                             # [Full Name of MT] (Upcoming)
+├── mt/                             # [Full Name : Model Test] (Upcoming)
 │   └── .gitkeep
-├── mt_w/                           # [Full Name of MT-W] (Upcoming)
+├── mt_w/                           # [Full Name : Monthly Test-Written] (Upcoming)
 │   └── .gitkeep
-├── ev/                             # [Full Name of EV] (Upcoming)
+├── ev/                             # [Full Name : Evaluation Test] (Upcoming)
 │   └── .gitkeep
-├── at/                             # [Full Name of AT] (Upcoming)
+├── at/                             # [Full Name : Assignment Test] (Upcoming)
 │   └── .gitkeep
-├── ct/                             # [Full Name of CT] (Upcoming)
+├── ct/                             # [Full Name : Class Test] (Upcoming)
 │   └── .gitkeep
-└── w/                              # [Full Name of W] (Upcoming)
+├── w/                              # [Full Name : Written (final-200/100 each)] (Upcoming)
+│   └── .gitkeep
+└── finance/ 
     └── .gitkeep
+
 ```
+<!-- DRAFT_TREE_END -->
 
 ### ✅ `main` Branch Structure (Completed & Verified)
+<!-- MAIN_TREE_START -->
 ```text
 python-drafts/ (branch: main)
 ├── README.md
-└── st/                             # [Full Name of ST]
+└── st/                             # [Full Name : Subject Test]
     ├── README.md
     ├── index.py
     ├── st_16.py
     └── st_16_tracking.py
 ```
+<!-- MAIN_TREE_END -->
 
 ---
 
@@ -73,16 +80,16 @@ python-drafts/ (branch: main)
 
 Here is a quick guide to the folders in this repository:
 
-* **`st/`** – **[Full Name of ST]** *(Active)* — Includes `index.py` menu launcher and tracking scripts (`st_16.py`, `st_16_tracking.py`).
+* **`st/`** – **[Full Name : Subject Test]** *(Active)* — Includes `index.py` menu launcher and tracking scripts (`st_16.py`, `st_16_tracking.py`).
 * **`math_01_to_22/`** – *(In Progress)* Python implementations of mathematical rules and formulas across 22 lectures, with an interactive `index.py` launcher.
-* **`sft/`** – *(Upcoming)* **[Full Name of SFT]** — Scripts and tracking modules (`sft_01.py`, `sft_01_tracking.py`, etc.).
-* **`mt/`** – *(Upcoming)* **[Full Name of MT]**
-* **`mt_w/`** – *(Upcoming)* **[Full Name of MT-W]**
-* **`ev/`** – *(Upcoming)* **[Full Name of EV]**
-* **`at/`** – *(Upcoming)* **[Full Name of AT]**
-* **`ct/`** – *(Upcoming)* **[Full Name of CT]**
-* **`w/`** – *(Upcoming)* **[Full Name of W]**
-* **`personal_finance/`** *(Name TBD)* – *(Upcoming)* Everyday scripts for `monthly_cost.py`, `debit_credit.py`, and `monthly_saving.py`.
+* **`sft/`** – *(Upcoming)* **[Full Name : Subject Final Test]** — Scripts and tracking modules (`sft_01.py`, `sft_01_tracking.py`, etc.).
+* **`mt/`** – *(Upcoming)* **[Full Name : Model Test]**
+* **`mt_w/`** – *(Upcoming)* **[Full Name : Monthly Test-Written]**
+* **`ev/`** – *(Upcoming)* **[Full Name : Evaluation Test]**
+* **`at/`** – *(Upcoming)* **[Full Name : Assignment Test]**
+* **`ct/`** – *(Upcoming)* **[Full Name : Class Test]**
+* **`w/`** – *(Upcoming)* **[Full Name : Written (final-200/100 each)]**
+* **`finance/`** *(Name TBD)* – *(Upcoming)* Everyday scripts for `monthly_cost.py`, `debit_credit.py`, and `monthly_saving.py`.
 
 ---
 
@@ -116,3 +123,5 @@ python index.py
 * **Naming Convention:** All folders and Python files use lowercase `snake_case` (e.g., `lecture_01_exponents/rule_01.py`) for cross-platform compatibility and clean Python imports.
 * **Version History:** Instead of creating duplicate files like `_v2.py` or `_v3.py`, each script is updated in place and tracked via Git commit history on the `draft` branch.
 * **Publishing:** Once a lecture or folder is complete and tested on `draft`, it is merged into `main` via a Pull Request.
+
+
