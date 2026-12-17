@@ -1,15 +1,17 @@
-# 📂 <folder_name>/ — <Full Title>
+# 📂 math_01_to_22/ — Mathematics Lectures 01–22
 
-**Status:** Active | In Progress | Upcoming  
+**Status:** In Progress  
 **Branch:** `draft` *(merges to `main` when complete)*
 
 ## 📝 Overview
-Brief 1–2 sentence summary of what this module covers and what the scripts inside do.
+Python implementations and interactive calculators for mathematical rules and formulas across 22 lectures.
 
-## 📄 Files in This Folder
-- **`index.py`** — Interactive terminal menu launcher for this folder.
-- **`<script_01>.py`** — Description of what this script calculates or tracks.
-- **`<script_02>.py`** — Description of what this script calculates or tracks.
+## 📄 Contents
+- **`index.py`** — Interactive menu launcher to browse and run any lecture folder.
+- **`lecture_01_exponents/`** — Laws of exponents (`rule_01.py` – `rule_06.py`, `exponents.py`).
+- **`lecture_02_logarithms/`** *(Upcoming)* — Laws of logarithms.
+- **`lecture_03_series/`** *(Upcoming)* — Arithmetic and geometric series.
+- **`lecture_04` – `lecture_22/`** *(Upcoming)* — Additional mathematical formulas and problem sets.
 
 ## 🚀 How to Run
 ```bash
@@ -17,6 +19,11 @@ python index.py
 ```
 
 ## ✅ Progress Checklist
-- [ ] Core scripts implemented
-- [ ] Tested with sample inputs
-- [ ] Merged into `main`
+- [x] Folder structure and `index.py` menu launcher set up
+- [ ] Lecture 01–03 scripts implemented and tested
+- [ ] Lectures 04–22 added and merged into `main`
+
+
+
+
+
