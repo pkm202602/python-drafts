@@ -9,22 +9,24 @@ Save this generator script inside templates/ and run python templates/create_mod
 
 
 
-
-
+import shutil
 from pathlib import Path
 
-TPL_DIR = Path(__file__).resolve().parent
-REPO_DIR = TPL_DIR.parent
+BASE = Path(__file__).resolve().parent
 
+def build():
+    name = input("Folder: ").strip().lower()
+    title = input("Title: ").strip()
+    out = BASE.parent / name
+    out.mkdir(exist_ok=True)
+    text = (BASE / "README_template.md").read_text(encoding="utf-8")
+    for k, v in [("{{FOLDER_NAME}}", name), ("{{FULL_TITLE}}", title), ("{{STATUS}}", "Upcoming"), ("{{OVERVIEW_TEXT}}", "Module scripts.")]:
+        text = text.replace(k, v)
+    (out / "README.md").write_text(text, encoding="utf-8")
+    shutil.copyfile(BASE / "index_template.py", out / "index.py")
 
-def scaffold():
-    slug = input("Folder slug (e.g. sft): ").strip().lower()
-    heading = input("Full title (e.g. Subject Final Test): ").strip()
-    state = input("Status [Upcoming]: ").strip() or "Upcoming"
-    summary = input("Short overview: ").strip()
-
-    dest = REPO_DIR / slug
-    dest.mkdir(exist_ok=True)
+if __name__ == "__main__":
+    build()
 
 
 
