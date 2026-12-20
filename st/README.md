@@ -10,7 +10,7 @@ Scripts for tracking Subject Test marks and study progress.
 | `index.py` | ST-1 to ST-16 |
 | `README.md` | — |
 | `st_16.py` | ST- 16 |
-| `st_16_tracking.py` | — |
+| `st_16_tracking.py` | Tracks ST-16 study progress and scores. |
 <!-- FILES_END -->
 
 ## 🚀 How to Run
