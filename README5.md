@@ -7,16 +7,16 @@ Welcome to my personal Python learning repository! This space contains my step-b
 ## 🌳 Branch Overview & Folder Trees
 
 This repository uses three main branches so I can experiment freely without breaking finished work:
-* **[`7-11-17-12-2026` branch](https://github.com/pkm202602/python-drafts/tree/7-11-17-12-2026/)** – Active workspace for writing new scripts, testing math rules, and organizing upcoming folders.
+* **[`7-11-17-12-2026` branch](https://github.com/pkm202602/python-drafts/tree/7-11-17-12-2026/)** – Active Experiments workspace for writing new scripts, testing math rules, and organizing upcoming folders.
 * **[`draft` branch](https://github.com/pkm202602/python-drafts/tree/draft)** – Active workspace for writing new scripts, testing math rules, and organizing upcoming folders.
 * **[`main` branch](https://github.com/pkm202602/python-drafts/tree/main/)** – Stable branch containing completed, verified, and documented folders merged from `draft`.
 
 
 
-### 🚧 `7-11-17-12-2026` Branch Structure (Active Workspace)
+### 🚧 `7-11-17-12-2026` Branch Structure (Active Experiments Workspace)
 <!-- 7-11-17-12-2026_TREE_START -->
 ```
-python-drafts/ (branch: main)
+python-drafts/ (branch: 7-11-17-12-2026)
     ├── .github/
     │   └── workflows/
     │       └── sync-readme.yml
@@ -40,13 +40,13 @@ python-drafts/ (branch: main)
     │   └── README.md
     ├── miscellaneous/                       # contains folders and files that are to be classified
     │   ├── index.py
-    │   └── README.md
+    │   ├── README.md
     │   ├── articles/
     │   │   ├── vienna_convention_on_dr_1961_v2.py
     │   │   └── vienna_convention_on_dr_1961.py
     │   ├── roots/
     │   │   ├── index.py
-    │   │   └── README.md
+    │   │   ├── README.md
     │   │   ├── root_combined_prime_factorization_and_decimal_long_division.py
     │   │   ├── root_combined_v2_fixed.py
     │   │   ├── root_combined_v3_prime_decimal_algebra.py
@@ -69,10 +69,10 @@ python-drafts/ (branch: main)
     │   │   └── urls_to_test_code.py
     │   ├── all_markdown/                         # all the .md files will be here from yy1.md to zzz.md  (mainly displays all branch instructions)
     │   │   ├── README-v2.md                      # from folder series1 to display ...
-    │   │   ├── README_draft2.md                  # https://github.com/pkm202602/python-drafts/tree/7-11-17-12-2026/draft
+    │   │   └── README_draft2.md                  # https://github.com/pkm202602/python-drafts/tree/7-11-17-12-2026/draft
     │   ├── all_index/                         # all the .py files will be here from yy1.md to zzz.md  (mainly displays all branch instructions)
     │   │   ├── index-v2.py                      # from folder series1 to display ...
-    │   │   ├── index_draft2.py
+    │   │   └── index_draft2.py
     │   └── utilities/
     │       ├── README.md
     │       ├── index.py
@@ -106,12 +106,12 @@ python-drafts/ (branch: main)
     │   └── .gitkeep
     ├── index.py
     ├── README.md
-    ├── README1.md            # need to move in python-drafts/    ├── miscellaneous/    │   ├── all_markdown/ 
+    ├── README1.md            # need to move in python-drafts/ miscellaneous/ all_markdown/ 
     └── README2.md            # need to move in python-drafts/miscellaneous/all_markdown/ 
 ```
 <!-- 7-11-17-12-2026_TREE_END -->
 
-### ✅ `draft` Branch Structure (Completed & Verified)
+### ✅ `draft` Branch Structure (Active & Verified)
 <!-- DRAFT_TREE_START -->
 ```text
 python-drafts/ (branch: draft)
@@ -228,6 +228,6 @@ python index.py
 | Version | Date | Branch | Summary of Changes |
 | :---    | :---  | :---  | :---    |
 | **v0.3.1** | 2026-12-16 | `7-11-17-12-2026` | Added `templates` structure and auto-syncing `index_template`. |
-| **v0.3** | 2026-12-16 | `draft` | Added `math_01_to_22` structure and auto-syncing `index.py`. |
-| **v0.2** | 2026-12-15 | `draft` | Added dual-branch ASCII trees and folder directory to `README.md`. |
-| **v0.1** | 2026-12-10 | `main` | Initial setup with `st/` tracking scripts and `index.py` launcher. |
+| **v0.3.0** | 2026-12-16 | `draft` | Added `math_01_to_22` structure and auto-syncing `index.py`. |
+| **v0.2.0** | 2026-12-15 | `draft` | Added dual-branch ASCII trees and folder directory to `README.md`. |
+| **v0.1.0** | 2026-12-10 | `main` | Initial setup with `st/` tracking scripts and `index.py` launcher. |
