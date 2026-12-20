@@ -5,6 +5,12 @@ Scripts for tracking Subject Test marks and study progress.
 ## 📄 Files in This Folder
 
 <!-- FILES_START -->
+| File | Purpose |
+|---|---|
+| `index.py` | ST-1 to ST-16 |
+| `README.md` | — |
+| `st_16.py` | ST- 16 |
+| `st_16_tracking.py` | — |
 <!-- FILES_END -->
 
 ## 🚀 How to Run
