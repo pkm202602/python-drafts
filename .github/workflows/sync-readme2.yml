@@ -1,0 +1,58 @@
+
+ name: Sync Repository Tree in README
+
+on:
+  push:
+    branches:
+      - main
+      - draft
+      - 7-11-17-12-2026
+    paths-ignore:
+      - 'README.md'
+      - 'README*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository with full branch history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch all remote branches for multi-branch tree
+        run: |
+          git fetch origin main:main || true
+          git fetch origin draft:draft || true
+          git fetch origin 7-11-17-12-2026:7-11-17-12-2026 || true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run documentation sync script
+        run: |
+          if [ -f "update_docs.py" ]; then
+            python update_docs.py
+          else
+            echo "update_docs.py not found on this branch, skipping..."
+            exit 0
+          fi
+
+      - name: Commit and push updated README.md
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md
+          if ! git diff --staged --quiet; then
+            git commit -m "docs: auto-sync repository tree in README.md [skip ci]"
+            git push
+          else
+            echo "No changes to README.md"
+          fi
