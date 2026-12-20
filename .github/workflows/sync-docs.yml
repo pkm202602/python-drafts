@@ -2,7 +2,7 @@ name: Sync docs
 
 on:
   push:
-    branches: [draft, main, 7-11-17-12-2026]
+    branches: [main, "tree/8-11-19-12-2026"]
   workflow_dispatch:
 
 permissions:
