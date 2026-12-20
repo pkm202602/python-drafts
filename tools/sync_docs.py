@@ -1,11 +1,8 @@
-"""Regenerate file tables in folder READMEs and the branch tree in the root README.
+"""Generate folder file tables and the root README tree.
 
 Only text between marker comments is rewritten:
-  <!-- FILES_START --> ... <!-- FILES_END -->   in each folder README
-  <!-- TREE_START -->  ... <!-- TREE_END -->    in the root README
-
-Run (the Action does this for you):
-    python tools/sync_docs.py --write
+  <!-- FILES_START --> ... <!-- FILES_END -->   in each folder README.md
+  <!-- TREE_START -->  ... <!-- TREE_END -->    in the root README.md
 """
 from __future__ import annotations
 import ast
@@ -15,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".venv", "__pycache__", "node_modules", ".github", "tools"}
+SKIP_DIRS = {".git", ".venv", "__pycache__", "node_modules", ".github"}
 FILES_START, FILES_END = "<!-- FILES_START -->", "<!-- FILES_END -->"
 TREE_START, TREE_END = "<!-- TREE_START -->", "<!-- TREE_END -->"
 
@@ -42,7 +39,7 @@ def first_doc_line(py: Path) -> str:
         doc = ast.get_docstring(ast.parse(py.read_text(encoding="utf-8")))
         if doc:
             return doc.strip().splitlines()[0]
-    except (SyntaxError, UnicodeDecodeError, OSError):
+    except Exception:
         pass
     return ""
 
@@ -56,11 +53,11 @@ def describe(p: Path) -> str:
 
 
 def render_table(folder: Path) -> str:
-    lines = ["| File | Purpose |", "|---|---|"]
+    rows = ["| File | Purpose |", "|---|---|"]
     for e in visible(folder):
         name = f"{e.name}/" if e.is_dir() else f"`{e.name}`"
-        lines.append(f"| {name} | {describe(e)} |")
-    return "\n".join(lines)
+        rows.append(f"| {name} | {describe(e)} |")
+    return "\n".join(rows)
 
 
 def render_tree(folder: Path, prefix: str = "") -> list[str]:
@@ -74,6 +71,8 @@ def render_tree(folder: Path, prefix: str = "") -> list[str]:
 
 
 def inject(path: Path, start: str, end: str, body: str, write: bool) -> bool:
+    if not path.exists():
+        return False
     text = path.read_text(encoding="utf-8")
     pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     if not pat.search(text):
@@ -99,8 +98,8 @@ def main() -> None:
     root_readme = ROOT / "README.md"
     if root_readme.exists():
         tree = "\n".join([f"python-drafts/ (branch: {branch()})"] + render_tree(ROOT))
-        body = "```text\n" + tree + "\n```"
-        if inject(root_readme, TREE_START, TREE_END, body, write):
+        if inject(root_readme, TREE_START, TREE_END,
+                  "```text\n" + tree + "\n```", write):
             print(("updated " if write else "would update ") + "README.md")
 
     if not write:
