@@ -23,7 +23,7 @@ python-drafts/ (branch: 7-11-17-12-2026)
     ├── draft/
     │   ├── index.py
     │   ├── README.md
-    │   ├── stepwise-math/                # has same in https://github.com/pkm202602/python-drafts/blob/7-11-17-12-2026/miscellaneous/series1/
+    │   └──  stepwise-math/                # has same in https://github.com/pkm202602/python-drafts/blob/7-11-17-12-2026/miscellaneous/series1/
     │       ├── main.py                         # Master CLI launcher (single entry point)
     │       ├── README.md                       # Project documentation & usage guide
     │       └── solvers/                        # Step-by-step solver modules
@@ -187,8 +187,8 @@ Here is a quick guide to the folders in this repository:
 * **`at/`** – *(Upcoming)* **[Full Name : Assignment Test]**
 * **`ct/`** – *(Upcoming)* **[Full Name : Class Test]**
 * **`w/`** – *(Upcoming)* **[Full Name : Written (final-200/100 each)]**
-* **`finance/`** *(Name TBD)* –  *(Upcoming)*  [**daily calculations**] ,Everyday scripts for `monthly_cost.py`, `debit_credit.py`, and `monthly_saving.py`.
-*
+* **`finance/`** *(Name TBD)* –  *(Upcoming)*  [**daily calculations**], Everyday scripts for `monthly_cost.py`, `debit_credit.py`, and `monthly_saving.py`.
+* **`miscellaneous`** 
 ---
 
 ## 📐 Math Lectures Progress (`math_01_to_22/`)
@@ -229,5 +229,20 @@ python index.py
 | :---    | :---  | :---  | :---    |
 | **v0.3.1** | 2026-12-16 | `7-11-17-12-2026` | Added `templates` structure and auto-syncing `index_template`. |
 | **v0.3.0** | 2026-12-16 | `draft` | Added `math_01_to_22` structure and auto-syncing `index.py`. |
-| **v0.2.0** | 2026-12-15 | `draft` | Added dual-branch ASCII trees and folder directory to `README.md`. |
+| **v0.2.0** | 2026-12-15 | `draft` | Added triple-branch ASCII trees and folder directory to `README.md`. |
 | **v0.1.0** | 2026-12-10 | `main` | Initial setup with `st/` tracking scripts and `index.py` launcher. |
+
+
+
+
+## ✅ Summary Checklist
+
+Use this quick checklist to make sure README covers all the bases:
+
+- [ ] **Dev Container option:** — Add a `devcontainer.json` and explain how to reopen in container.
+- [ ] **Settings Sync caveat:** — Warn that extensions are not synced to remote windows.
+- [ ] **Python environment:** — Specify how the virtual environment is created and discovered.
+- [ ] **Remote-SSH option:** — Document SSH configuration and common timeout fixes.
+- [ ] **Troubleshooting table:** — Include the most common remote connection pitfalls.
+
+---
