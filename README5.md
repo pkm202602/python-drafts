@@ -188,7 +188,7 @@ Here is a quick guide to the folders in this repository:
 * **`ct/`** – *(Upcoming)* **[Full Name : Class Test]**
 * **`w/`** – *(Upcoming)* **[Full Name : Written (final-200/100 each)]**
 * **`finance/`** *(Name TBD)* –  *(Upcoming)*  [**daily calculations**], Everyday scripts for `monthly_cost.py`, `debit_credit.py`, and `monthly_saving.py`.
-* **`miscellaneous`** 
+* **`miscellaneous`**  *(Name TBD)* –  *(Upcoming)* 
 ---
 
 ## 📐 Math Lectures Progress (`math_01_to_22/`)
